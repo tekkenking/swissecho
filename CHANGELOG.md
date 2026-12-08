@@ -2,7 +2,7 @@
 
 All notable changes to this package are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.4.0 — 2026-12-08
 
 ### Added
 
