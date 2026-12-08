@@ -2,6 +2,16 @@
 
 All notable changes to this package are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- **A skill for AI coding assistants**, in `resources/boost/skills/sending-sms-with-swissecho`, which Laravel Boost offers when it is installed or updated. It covers setup, notifications, routing by place, sending login codes so a refusal reaches the user, watching sends with `AfterSend`, and tests that never send a real text. See [AI Coding Assistants](README.md#ai-coding-assistants).
+
+### Fixed
+
+- **Termii had no default URL.** Termii is the sms route's default gateway, but with `TERMII_URL` unset every live send failed with cURL's "URL rejected". It now defaults to `https://api.ng.termii.com/api/sms/send`, the URL the README already showed. Termii gives each account its own base URL on its dashboard; set `TERMII_URL` to yours.
+
 ## 1.3.0 — 2026-11-14
 
 ### Not tested against a live provider

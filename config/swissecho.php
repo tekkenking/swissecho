@@ -55,7 +55,9 @@ return [
                     //allows 11 characters for an alphanumeric sender.
                     //'sender_max_length' => 11,
                     'channel'   =>  'dnd',
-                    'url'       =>  env('TERMII_URL'),
+                    //Termii gives each account its own base URL, shown on the
+                    //dashboard. Set TERMII_URL to yours; this is the shared one.
+                    'url'       =>  env('TERMII_URL', 'https://api.ng.termii.com/api/sms/send'),
                     'auth'      =>  [
                         'api_key'   =>  env('TERMII_API_KEY')
                     ],
