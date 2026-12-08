@@ -63,6 +63,7 @@ Switch `'sms'` to `'whatsapp'`, `'voice'`, `'slack'` or `'telegram'` and the res
 - ✅ **One result shape** — `go()` returns success, the provider's message ID, and the error code and reason, read from each provider's own reply format
 - 📣 **Events** — An `AfterSend` event is dispatched after every message, giving you full insight into requests and responses
 - 🪝 **Webhooks** — Built-in webhook handling for provider callbacks (e.g., delivery reports)
+- 🤖 **A skill for AI coding assistants** — offered by Laravel Boost; see [AI Coding Assistants](#ai-coding-assistants)
 
 ---
 
@@ -87,6 +88,7 @@ Switch `'sms'` to `'whatsapp'`, `'voice'`, `'slack'` or `'telegram'` and the res
 - [Helper Functions](#helper-functions)
 - [Adding a Custom SMS Gateway](#-adding-a-custom-sms-gateway)
 - [Provider Test Status](#provider-test-status)
+- [AI Coding Assistants](#ai-coding-assistants)
 - [License](#license)
 
 ---
@@ -138,7 +140,7 @@ SWISSECHO_REDACT_SECRETS=true  # Mask credentials in the AfterSend event payload
 # ── Termii (SMS) ──────────────────────────────────────────
 TERMII_API_KEY=your_api_key
 TERMII_SENDER_ID=YourSender
-TERMII_URL=https://api.ng.termii.com/api/sms/send
+TERMII_URL=https://api.ng.termii.com/api/sms/send   # The default. Use the base URL your Termii dashboard shows.
 TERMII_WEBHOOK_SECRET=         # Optional, for delivery-report callbacks
 
 # ── RouteMobile ────────────────────────────────────────────
@@ -1414,6 +1416,21 @@ Every gateway is covered by automated tests and built from its provider's publis
 | `textngxyz` | voice | The reading of the reply, which is new in 1.3.0. |
 | `wirepick` | sms | Its reply format is not documented, so success is judged by HTTP status alone. |
 | Slack and Telegram | slack, telegram | The message identifier and error fields in the result. |
+
+---
+
+## AI Coding Assistants
+
+Swissecho ships an [Agent Skill](resources/boost/skills/sending-sms-with-swissecho/SKILL.md) that teaches Claude Code, Cursor, Codex and others to use it correctly: notifications that skip users it can't reach, places mapped from the countries your users are stored with, sending login codes so the user sees a refusal, keeping texts out of the mock log in production, and tests that never send a real text.
+
+```bash
+php artisan boost:install    # or boost:update; tick tekkenking/swissecho when asked
+
+# Without Boost, e.g. for Claude Code:
+cp -R vendor/tekkenking/swissecho/resources/boost/skills/sending-sms-with-swissecho .claude/skills/
+```
+
+Run Boost in your own terminal: from a Composer script it doesn't ask, and doesn't add new packages' skills. Copy the skill again after upgrading Swissecho, so it matches the new version.
 
 ---
 
